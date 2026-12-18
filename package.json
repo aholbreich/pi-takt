@@ -1,0 +1,48 @@
+{
+  "name": "@aholbreich/pi-takt",
+  "version": "0.0.0",
+  "description": "Plan dependency-aware runs from a Git-native Task Ledger in Pi.",
+  "type": "module",
+  "keywords": ["pi-package", "pi-extension", "taskledger", "tl", "coding-agent", "task-runner", "workflow"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aholbreich/pi-takt"
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"]
+  },
+  "files": ["src", "README.md"],
+  "dependencies": {
+    "@aholbreich/tl-sdk": "^0.12.2"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.9.0",
+    "@earendil-works/pi-coding-agent": "*",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "knip": "^6.55.0",
+    "tsx": "^4.22.4",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm run arch && npm run knip",
+    "verify": "npm run check && npm run test:all && npm run test:package",
+    "lint": "eslint \"src/**/*.ts\" --max-warnings=0",
+    "knip": "knip",
+    "arch": "depcruise --config .dependency-cruiser.cjs src",
+    "test:package": "bash scripts/smoke-package.sh",
+    "test": "node --import tsx --test tests/*.test.mjs",
+    "test:bdd": "cucumber-js",
+    "test:all": "npm test && npm run test:bdd",
+    "release:dry": "node scripts/determine-version.js",
+    "release-notes": "node scripts/release-notes.js",
+    "preversion": "node scripts/pre-version.js"
+  }
+}
